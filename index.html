@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirMinute — Certified Audio Airplay Telemetry & Music Audits</title>
+  <meta name="description"
+    content="Commercial audio monitoring, acoustic fingerprinting, and music airplay compliance platform. Delivered and verified in live production.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Ambient Static Background Grid (Optimized for 60fps) -->
+  <div class="halftone-background"></div>
+  <div class="ambient-glow"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-mark"></span>
+        <span class="brand-text">AirMinute</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#product" class="nav-item">Product</a>
+        <a href="#interactive-scrubber" class="nav-item">Telemetry</a>
+        <a href="#solutions" class="nav-item">Solutions</a>
+        <a href="#capabilities" class="nav-item">Capabilities</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-talk">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <h1 class="hero-title reveal-item">
+          Zero guesswork in audio airplay. <br>
+          <span class="highlight-text">Audited by the second.</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-item">
+          The commercial-grade acoustic monitoring platform engineered to segment continuous 24/7 audio broadcasts and
+          streams, identify music catalog airplay, and generate statutory compliance minutes with less than 10%
+          discrepancy versus manual auditing.
+        </p>
+
+        <!-- Metric Strip with 24/7 in ONE LINE -->
+        <div class="hero-metrics-strip reveal-item">
+          <div class="metric-block">
+            <span class="metric-value">99.2%</span>
+            <span class="metric-label">Fingerprint Match Accuracy</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-block">
+            <span class="metric-value">24/7</span>
+            <span class="metric-label">Automated Ingestion</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-block">
+            <span class="metric-value">95%</span>
+            <span class="metric-label">API Load Reduction via Segmentation</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-block">
+            <span class="metric-value">Sub-25s</span>
+            <span class="metric-label">Per Hour Processing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCRUBBER / PRODUCT DEMO -->
+    <section class="section scrubber-section reveal-item" id="interactive-scrubber">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Interactive Product Telemetry</span>
+          <h2 class="section-title">Experience the Scrubber with Sound Sync</h2>
+          <p class="section-description">
+            Drag the scrub-head or click anywhere along this 1-hour logger file. Hear acoustic stream tones as you scrub
+            across speech, song catalog items, and commercial clusters with mathematically verified durations.
+          </p>
+        </div>
+
+        <div class="scrubber-card glass-panel">
+          <!-- Top Info Bar: Clean, single-line alignment with zero awkward wrapping -->
+          <div class="scrubber-top-bar">
+            <div class="station-meta">
+              <span class="station-badge">AUDITED STREAM</span>
+              <span class="station-name">Commercial Audio Stream</span>
+            </div>
+            <div class="playback-controls">
+              <button class="control-btn" id="btn-audio-toggle">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-text">Sound: ON</span>
+              </button>
+              <button class="control-btn primary-btn" id="btn-play-pause">
+                <span id="play-icon">▶</span>
+                <span id="play-text">Auto-Scrub Stream</span>
+              </button>
+              <div class="scrub-timestamp">
+                <span class="ts-label">Playhead:</span>
+                <span class="ts-time" id="playhead-time">14:06:12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Waveform Track with Mathematically Continuous Segments -->
+          <div class="timeline-wrapper">
+            <div class="timeline-ruler">
+              <span>14:00:00</span>
+              <span>14:15:00</span>
+              <span>14:30:00</span>
+              <span>14:45:00</span>
+              <span>15:00:00</span>
+            </div>
+
+            <div class="waveform-container" id="waveform-track">
+              <!-- Exactly mapped 60 minutes (3600 seconds) -->
+              <!-- 00:00 to 07:12 (432s = 12%) -->
+              <div class="segment-block segment-music" style="left: 0%; width: 12%;" data-title="Chaleya"
+                data-artist="Arijit Singh, Shilpa Rao" data-dur="7 min 12 sec" data-type="Music" data-start="14:00:00"
+                data-end="14:07:12" data-freq="392"></div>
+
+              <!-- 07:12 to 11:24 (252s = 7%) -->
+              <div class="segment-block segment-speech" style="left: 12%; width: 7%;"
+                data-title="Host Monologue & Network ID" data-artist="Live Studio Host" data-dur="4 min 12 sec"
+                data-type="Speech" data-start="14:07:12" data-end="14:11:24" data-freq="220"></div>
+
+              <!-- 11:24 to 22:48 (684s = 19%) -->
+              <div class="segment-block segment-music" style="left: 19%; width: 19%;" data-title="Heeriye"
+                data-artist="Jasleen Royal, Arijit Singh" data-dur="11 min 24 sec" data-type="Music"
+                data-start="14:11:24" data-end="14:22:48" data-freq="440"></div>
+
+              <!-- 22:48 to 28:48 (360s = 10%) -->
+              <div class="segment-block segment-ads" style="left: 38%; width: 10%;"
+                data-title="Commercial Break (Cluster)" data-artist="Ad Operations" data-dur="6 min 00 sec"
+                data-type="Commercial" data-start="14:22:48" data-end="14:28:48" data-freq="180"></div>
+
+              <!-- 28:48 to 41:24 (756s = 21%) -->
+              <div class="segment-block segment-music" style="left: 48%; width: 21%;" data-title="Satranga"
+                data-artist="Arijit Singh" data-dur="12 min 36 sec" data-type="Music" data-start="14:28:48"
+                data-end="14:41:24" data-freq="523"></div>
+
+              <!-- 41:24 to 46:48 (324s = 9%) -->
+              <div class="segment-block segment-speech" style="left: 69%; width: 9%;"
+                data-title="Weather & Traffic Telemetry" data-artist="Live News Desk" data-dur="5 min 24 sec"
+                data-type="Speech" data-start="14:41:24" data-end="14:46:48" data-freq="261"></div>
+
+              <!-- 46:48 to 55:12 (504s = 14%) -->
+              <div class="segment-block segment-music" style="left: 78%; width: 14%;" data-title="Apna Bana Le"
+                data-artist="Arijit Singh, Sachin-Jigar" data-dur="8 min 24 sec" data-type="Music" data-start="14:46:48"
+                data-end="14:55:12" data-freq="659"></div>
+
+              <!-- 55:12 to 60:00 (288s = 8%) -->
+              <div class="segment-block segment-ads" style="left: 92%; width: 8%;"
+                data-title="Station Sponsorship & Audio Jingle" data-artist="Ad Operations" data-dur="4 min 48 sec"
+                data-type="Commercial" data-start="14:55:12" data-end="15:00:00" data-freq="196"></div>
+
+              <!-- Canvas for Waveform Visualizer -->
+              <canvas id="wave-canvas"></canvas>
+
+              <!-- Playhead Needle -->
+              <div class="playhead-needle" id="playhead" style="left: 10%;">
+                <div class="playhead-tag">SCRUB</div>
+              </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="timeline-legend">
+              <div class="legend-item"><span class="legend-dot dot-music"></span> Verified Music Catalog (Cyan)</div>
+              <div class="legend-item"><span class="legend-dot dot-speech"></span> Host Speech & Talk (Gold)</div>
+              <div class="legend-item"><span class="legend-dot dot-ads"></span> Commercial Breaks (Purple)</div>
+            </div>
+          </div>
+
+          <!-- Active Track Telemetry Card with Correct Segment Window & Duration -->
+          <div class="telemetry-readout">
+            <div class="readout-col">
+              <span class="readout-label">Acoustic Classification</span>
+              <div class="readout-val classification-val" id="readout-type">Verified Music</div>
+            </div>
+            <div class="readout-col">
+              <span class="readout-label">Identified Track / Content</span>
+              <div class="readout-val" id="readout-title">Chaleya</div>
+            </div>
+            <div class="readout-col">
+              <span class="readout-label">Artist / Label</span>
+              <div class="readout-val" id="readout-artist">Arijit Singh, Shilpa Rao</div>
+            </div>
+            <div class="readout-col">
+              <span class="readout-label">Segment Duration</span>
+              <div class="readout-val mono" id="readout-dur">7 min 12 sec</div>
+            </div>
+            <div class="readout-col">
+              <span class="readout-label">Airplay Window</span>
+              <div class="readout-val mono" id="readout-window">14:00:00 – 14:07:12</div>
+            </div>
+            <div class="readout-col status-col">
+              <span class="readout-label">Compliance Status</span>
+              <span class="compliance-pill verified" id="readout-status">Audited</span>
+            </div>
+          </div>
+
+          <!-- Cumulative Hourly Metric Strip -->
+          <div class="cumulative-bar">
+            <div class="cum-left">
+              <span class="cum-title">Hour 14:00 Statutory Music Ratio</span>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 66%;"></div>
+              </div>
+            </div>
+            <div class="cum-stats">
+              <div class="stat-pill"><span class="stat-num">39m 36s</span> Music Airplay</div>
+              <div class="stat-pill"><span class="stat-num">20m 24s</span> Talk / Ads</div>
+              <div class="stat-pill highlight"><span class="stat-num">66.0%</span> Compliance Met</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT ADVANTAGES & CAPABILITIES -->
+    <section class="section product-section reveal-item" id="product">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Enterprise Product Architecture</span>
+          <h2 class="section-title">Built for Audio Networks.<br>Engineered for Zero Disputes.</h2>
+          <p class="section-description">
+            Traditional audio monitoring relies on manual loggers or inaccurate continuous recognition. AirMinute
+            combines optimized acoustic segmentation with acoustic fingerprinting for millisecond-level precision.
+          </p>
+        </div>
+
+        <div class="halftone-cards-grid">
+          <!-- Card 1 -->
+          <div class="feature-card glass-panel">
+            <div class="card-halftone-bg"></div>
+            <div class="card-content">
+              <div class="card-icon-tag">01 / ACOUSTIC CLASSIFICATION</div>
+              <h3 class="card-title">Intelligent Speech vs. Music Segmentation</h3>
+              <p class="card-body">
+                Pre-segments continuous multi-hour streams into isolated acoustic intervals before fingerprinting.
+                Completely filters out speech, interviews, and station commercials, slashing third-party API costs by
+                over 95%.
+              </p>
+              <div class="card-footer-metric">
+                <span class="footer-val">95%</span>
+                <span class="footer-desc">Query Cost Reduction</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card glass-panel">
+            <div class="card-halftone-bg"></div>
+            <div class="card-content">
+              <div class="card-icon-tag">02 / CATALOG MATCHING</div>
+              <h3 class="card-title">Acoustic Fingerprint Attribution</h3>
+              <p class="card-body">
+                Queries acoustic fingerprints against millions of commercial recordings. Identifies songs despite stream
+                equalization, audio compression, and background jingles with 99.2% matching precision.
+              </p>
+              <div class="card-footer-metric">
+                <span class="footer-val">99.2%</span>
+                <span class="footer-desc">Commercial Catalog Accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="feature-card glass-panel">
+            <div class="card-halftone-bg"></div>
+            <div class="card-content">
+              <div class="card-icon-tag">03 / COMPLIANCE LEDGERS</div>
+              <h3 class="card-title">Automated Statutory Airplay Minutes</h3>
+              <p class="card-body">
+                Computes exact song play durations aggregated by hour. Directly synchronizes audited airplay ledgers,
+                timestamps, artist metadata, and royalty ratios to Google Sheets and executive compliance reports.
+              </p>
+              <div class="card-footer-metric">
+                <span class="footer-val">&lt; 10%</span>
+                <span class="footer-desc">Discrepancy vs. Human Audit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL-WORLD COMMERCIAL DEPLOYMENT / SOLUTIONS -->
+    <section class="section solutions-section reveal-item" id="solutions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Proven Production Track Record</span>
+          <h2 class="section-title">Commercial Deployment Case Study</h2>
+          <p class="section-description">
+            Deployed in live production for high-volume regional commercial broadcast networks — monitoring 24/7 audio
+            streams and broadcast logs across nationwide channels.
+          </p>
+        </div>
+
+        <div class="case-study-card glass-panel">
+          <div class="case-study-grid">
+            <div class="case-info">
+              <span class="case-client-badge">ENTERPRISE CLIENT: COMMERCIAL BROADCAST NETWORK</span>
+              <h3 class="case-heading">Automating 24/7 Airplay Verification Across Distributed Stations</h3>
+              <p class="case-text">
+                Prior to AirMinute, regional stations spent hundreds of manual human-hours daily listening through
+                broadcast logger files to record music airplay for regulatory compliance and royalty distribution.
+              </p>
+              <p class="case-text">
+                Our deployed system continuously polls incoming broadcast logger archives, runs high-throughput acoustic
+                segmentation, matches songs, and calculates exact play minutes per hour without human intervention.
+              </p>
+              <div class="case-metrics">
+                <div class="case-metric-box">
+                  <span class="c-num">480+</span>
+                  <span class="c-label">Hours of Audio Ingested Daily</span>
+                </div>
+                <div class="case-metric-box">
+                  <span class="c-num">&lt; 25s</span>
+                  <span class="c-label">Processing Time per Hour</span>
+                </div>
+                <div class="case-metric-box">
+                  <span class="c-num">100%</span>
+                  <span class="c-label">Automated Spreadsheet Sync</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Audit Ledger View with Row Click to Scrub -->
+            <div class="case-ledger-preview">
+              <div class="ledger-header">
+                <span class="ledger-title">Live Production Ledger (Interactive Row Click)</span>
+                <span class="ledger-status">SYNC ACTIVE</span>
+              </div>
+              <div class="ledger-table-wrap">
+                <table class="ledger-table" id="interactive-ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Hour</th>
+                      <th>Track Title</th>
+                      <th>Artist</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-progress="0.05" title="Click to inspect on scrubber">
+                      <td class="mono">14:00</td>
+                      <td class="track-cell">Chaleya</td>
+                      <td>Arijit Singh, Shilpa Rao</td>
+                      <td class="mono">7m 12s</td>
+                      <td><span class="tag verified">Logged</span></td>
+                    </tr>
+                    <tr data-progress="0.25" title="Click to inspect on scrubber">
+                      <td class="mono">14:11</td>
+                      <td class="track-cell">Heeriye</td>
+                      <td>Jasleen Royal, Arijit Singh</td>
+                      <td class="mono">11m 24s</td>
+                      <td><span class="tag verified">Logged</span></td>
+                    </tr>
+                    <tr data-progress="0.55" title="Click to inspect on scrubber">
+                      <td class="mono">14:28</td>
+                      <td class="track-cell">Satranga</td>
+                      <td>Arijit Singh</td>
+                      <td class="mono">12m 36s</td>
+                      <td><span class="tag verified">Logged</span></td>
+                    </tr>
+                    <tr data-progress="0.82" title="Click to inspect on scrubber">
+                      <td class="mono">14:46</td>
+                      <td class="track-cell">Apna Bana Le</td>
+                      <td>Arijit Singh, Sachin-Jigar</td>
+                      <td class="mono">8m 24s</td>
+                      <td><span class="tag verified">Logged</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ledger-footer">
+                <span>Total Music Logged in Hour 14:00: <strong>39 Minutes 36 Seconds</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURAL CAPABILITIES & RESEARCH BENCHMARKS -->
+    <section class="section capabilities-section reveal-item" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Enterprise Specifications & Benchmarks</span>
+          <h2 class="section-title">System Capabilities & Proven Benchmarks</h2>
+          <p class="section-description">
+            Validated technical standards, acoustic throughput models, and clinical-grade automation architectures.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <!-- Pillar 1 -->
+          <div class="capability-card glass-panel">
+            <div class="cap-header">
+              <span class="cap-badge">BENCHMARK 01</span>
+              <span class="cap-stat">95% Cost Cut</span>
+            </div>
+            <h3 class="cap-title">Acoustic Discrimination Pre-Filter</h3>
+            <p class="cap-text">
+              Eliminates the cost of continuous audio querying. Deep-learning pre-segmentation classifies streaming
+              audio into pure speech and song blocks prior to fingerprint querying, reducing cloud API loads by over
+              95%.
+            </p>
+            <ul class="cap-specs">
+              <li>Sub-second speech boundary detection</li>
+              <li>Acoustic noise and compression resistance</li>
+              <li>Zero false attribution on radio host voice tracks</li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="capability-card glass-panel">
+            <div class="cap-header">
+              <span class="cap-badge">BENCHMARK 02</span>
+              <span class="cap-stat">480+ Files/Day</span>
+            </div>
+            <h3 class="cap-title">Strict Concurrency Orchestration</h3>
+            <p class="cap-text">
+              Built with fault-tolerant ingestion pipelines and strict queue concurrency controls. Prevents overlapping
+              execution collisions, guarantees 100% file coverage, and processes over 480 daily audio logger files in
+              parallel.
+            </p>
+            <ul class="cap-specs">
+              <li>Dynamic serverless container autoscale</li>
+              <li>Zero task overlap or runaway compute costs</li>
+              <li>Real-time automated Google Sheets synchronization</li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="capability-card glass-panel">
+            <div class="cap-header">
+              <span class="cap-badge">BENCHMARK 03</span>
+              <span class="cap-stat">ESPN Congress</span>
+            </div>
+            <h3 class="cap-title">Clinical-Grade Automation Rigor</h3>
+            <p class="cap-text">
+              Engineered with the same signal verification rigor supporting clinical automation research presented at
+              the 29th European Society of Paediatric Neurosurgery (ESPN), ensuring auditable statutory compliance.
+            </p>
+            <ul class="cap-specs">
+              <li>Statutory music duration audit certificates</li>
+              <li>Standardized export formats (CSV, Sheets, JSON)</li>
+              <li>Less than 10% error margin against manual logs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT EXECUTIVE CONTACT SECTION -->
+    <section class="section contact-section reveal-item" id="contact">
+      <div class="container">
+        <div class="contact-card glass-panel">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <span class="section-eyebrow">Direct Executive Consultation</span>
+              <h2 class="contact-title">Let’s Deploy AirMinute for Your Network</h2>
+              <p class="contact-p">
+                Whether you operate regional broadcast stations, streaming networks, manage royalty auditing, or need
+                customized acoustic telemetry systems, we are available for direct enterprise consultation.
+              </p>
+
+              <div class="lead-profile">
+                <div class="lead-avatar">AN</div>
+                <div class="lead-details">
+                  <h4 class="lead-name">Arnav Namjoshi</h4>
+                  <p class="lead-title">Lead Engineer & Platform Architect</p>
+                  <p class="lead-bio">
+                    The LNM Institute of Information Technology (ECE) • Ex-PwC India AI Engineering • Siemens Substation
+                    Automation.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Contact Form wired to Formspree (replace YOUR_FORMSPREE_ID with your formspree.io form ID) -->
+            <div class="contact-form-wrap">
+              <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+                method="POST">
+                <input type="hidden" name="_subject" value="New Enterprise Inquiry from AirMinute Website">
+
+                <div class="form-group">
+                  <label for="name">Your Name</label>
+                  <input type="text" id="name" name="name" placeholder="Executive Name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Corporate Email</label>
+                  <input type="email" id="email" name="_replyto" placeholder="name@broadcastgroup.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="stations">Audio Channels / Broadcast Hours Monitored</label>
+                  <select id="stations" name="stations">
+                    <option value="1-5">1 – 5 Audio Channels</option>
+                    <option value="5-20">5 – 20 Audio Channels</option>
+                    <option value="20+">20+ Channels / National Network</option>
+                    <option value="audit">Royalty Auditing / Legal Compliance</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Project Requirements</label>
+                  <textarea id="message" name="message" rows="4"
+                    placeholder="Detail your audio airplay verification or telemetry requirements..."
+                    required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit-form">Request Consultation & Demo</button>
+                <div class="form-feedback" id="form-feedback"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <span class="brand-text">AirMinute</span>
+        <span class="footer-copy">© 2026 AirMinute Audio Analytics. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#hero">Back to Top ↑</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
