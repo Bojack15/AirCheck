@@ -1,11 +1,11 @@
 /* -------------------------------------------------------------
-   AirMinute — Interactive Scrubber, Web Audio Synthesizer & Smooth Scroll
+   AirMinute — Interactive Scrubber & Smooth Scroll
    Micro-interactions, spotlight card hovers, and 60fps transitions
 -------------------------------------------------------------- */
 
 document.addEventListener('DOMContentLoaded', () => {
   initWaveformVisualizer();
-  initInteractiveScrubberWithAudio();
+  initInteractiveScrubber();
   initScrollHeader();
   initSmoothAnchorScroll();
   initContactFormSubmission();
@@ -13,56 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollRevealObserver();
   initInteractiveLedgerRows();
 });
-
-/* -------------------------------------------------------------
-   1. Audio Synthesizer (Web Audio API)
--------------------------------------------------------------- */
-let audioCtx = null;
-let oscNode = null;
-let gainNode = null;
-let soundEnabled = true;
-
-function initAudioContext() {
-  if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-      oscNode = audioCtx.createOscillator();
-      gainNode = audioCtx.createGain();
-
-      oscNode.type = 'sine';
-      oscNode.frequency.setValueAtTime(440, audioCtx.currentTime);
-      gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-
-      oscNode.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      oscNode.start();
-    }
-  }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-}
-
-function playSegmentTone(frequency, volume = 0.08) {
-  if (!soundEnabled || !audioCtx) return;
-  try {
-    const now = audioCtx.currentTime;
-    oscNode.frequency.cancelScheduledValues(now);
-    oscNode.frequency.setTargetAtTime(frequency || 440, now, 0.04);
-    gainNode.gain.cancelScheduledValues(now);
-    gainNode.gain.setTargetAtTime(volume, now, 0.04);
-  } catch (err) { }
-}
-
-function stopSegmentTone() {
-  if (!audioCtx || !gainNode) return;
-  try {
-    const now = audioCtx.currentTime;
-    gainNode.gain.cancelScheduledValues(now);
-    gainNode.gain.setTargetAtTime(0, now, 0.05);
-  } catch (err) { }
-}
 
 /* -------------------------------------------------------------
    2. Waveform Background Visualizer (Simulated Audio Signal)
@@ -119,20 +69,16 @@ function initWaveformVisualizer() {
 }
 
 /* -------------------------------------------------------------
-   3. Interactive Scrubber Logic with Web Audio Synchronization
+   2. Interactive Scrubber Logic
 -------------------------------------------------------------- */
 let globalUpdateScrubber = null;
 
-function initInteractiveScrubberWithAudio() {
+function initInteractiveScrubber() {
   const track = document.getElementById('waveform-track');
   const playhead = document.getElementById('playhead');
   const playBtn = document.getElementById('btn-play-pause');
   const playText = document.getElementById('play-text');
   const playIcon = document.getElementById('play-icon');
-
-  const soundBtn = document.getElementById('btn-audio-toggle');
-  const soundText = document.getElementById('sound-text');
-  const soundIcon = document.getElementById('sound-icon');
 
   const playheadTime = document.getElementById('playhead-time');
   const readoutType = document.getElementById('readout-type');
@@ -148,22 +94,7 @@ function initInteractiveScrubberWithAudio() {
   let progress = 0.1;
   let animationFrameId = null;
 
-  if (soundBtn) {
-    soundBtn.addEventListener('click', () => {
-      initAudioContext();
-      soundEnabled = !soundEnabled;
-      if (soundEnabled) {
-        soundText.textContent = 'Sound: ON';
-        soundIcon.textContent = '🔊';
-      } else {
-        soundText.textContent = 'Sound: OFF';
-        soundIcon.textContent = '🔇';
-        stopSegmentTone();
-      }
-    });
-  }
-
-  function updateScrubber(percentage, triggerSound = true) {
+  function updateScrubber(percentage) {
     percentage = Math.max(0, Math.min(1, percentage));
     progress = percentage;
     playhead.style.left = `${percentage * 100}%`;
@@ -195,11 +126,6 @@ function initInteractiveScrubberWithAudio() {
       readoutDur.textContent = activeSeg.dataset.dur;
       readoutWindow.textContent = `${activeSeg.dataset.start} – ${activeSeg.dataset.end}`;
 
-      const freq = parseFloat(activeSeg.dataset.freq) || 440;
-      if (triggerSound) {
-        playSegmentTone(freq);
-      }
-
       if (type === 'Music') {
         readoutType.style.color = 'var(--accent-cyan)';
         readoutStatus.textContent = 'Audited';
@@ -229,10 +155,9 @@ function initInteractiveScrubberWithAudio() {
 
   let isDragging = false;
   function handlePointerScrub(e) {
-    initAudioContext();
     const rect = track.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    updateScrubber(x / rect.width, true);
+    updateScrubber(x / rect.width);
   }
 
   track.addEventListener('mousedown', (e) => {
@@ -247,16 +172,10 @@ function initInteractiveScrubberWithAudio() {
   });
 
   window.addEventListener('mouseup', () => {
-    if (isDragging) {
-      isDragging = false;
-      if (!isPlaying) {
-        stopSegmentTone();
-      }
-    }
+    isDragging = false;
   });
 
   playBtn.addEventListener('click', () => {
-    initAudioContext();
     isPlaying = !isPlaying;
     if (isPlaying) {
       playText.textContent = 'Pause Scrub';
@@ -266,20 +185,19 @@ function initInteractiveScrubberWithAudio() {
       playText.textContent = 'Auto-Scrub Stream';
       playIcon.textContent = '▶';
       cancelAnimationFrame(animationFrameId);
-      stopSegmentTone();
     }
   });
 
   function runPlayLoop() {
     progress += 0.0008;
     if (progress > 1) progress = 0;
-    updateScrubber(progress, true);
+    updateScrubber(progress);
     if (isPlaying) {
       animationFrameId = requestAnimationFrame(runPlayLoop);
     }
   }
 
-  updateScrubber(0.06, false);
+  updateScrubber(0.06);
 }
 
 /* -------------------------------------------------------------
@@ -294,8 +212,7 @@ function initInteractiveLedgerRows() {
     row.addEventListener('click', () => {
       const progress = parseFloat(row.dataset.progress);
       if (!isNaN(progress) && globalUpdateScrubber) {
-        initAudioContext();
-        globalUpdateScrubber(progress, true);
+        globalUpdateScrubber(progress);
 
         // Visual pulse feedback on clicked row
         rows.forEach((r) => (r.style.backgroundColor = 'transparent'));
